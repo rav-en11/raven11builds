@@ -17,23 +17,11 @@ const nextConfig: NextConfig = {
     },
   },
   serverExternalPackages: [],
-  webpack: (config, { dev }) => {
+  webpack: (config: any, { dev }: { dev: boolean }) => {
     if (dev) {
       config.watchOptions = {
         ...config.watchOptions,
         ignored: /node_modules/,
-      };
-      // Add logging for file system operations
-      const originalFs = require('fs');
-      const fs = originalFs.promises || originalFs;
-      const logFileOp = (op: string, path: string) => {
-        console.log(`[DEBUG] FS ${op}: ${path}`);
-      };
-      // Monkey patch fs.rename
-      const originalRename = fs.rename;
-      fs.rename = function(...args: any[]) {
-        logFileOp('RENAME', args[0] + ' -> ' + args[1]);
-        return originalRename.apply(this, args);
       };
     }
     return config;

@@ -3,12 +3,6 @@
   "devCommand": "npm run dev",
   "framework": "nextjs",
   "installCommand": "npm install",
-  "regions": ["iad1", "fra1"],
-  "functions": {
-    "app/api/**/*.ts": {
-      "maxDuration": 30
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",
